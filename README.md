@@ -2,6 +2,8 @@
 
 A Google TV and Android TV remote that sits in the [WinRust](https://github.com/HuhDept/WinRust) taskbar. The sibling of [MediaWell](https://github.com/sujirodev/mediawell).
 
+![The remote, and the code that pairs a TV](docs/remote.png)
+
 It finds the TVs on your network and talks to them the way the Google TV app does, so there is nothing to install on the TV, no account and no developer mode. It does not go online, unless you ask it for covers.
 
 ## Features
@@ -13,16 +15,26 @@ It finds the TVs on your network and talks to them the way the Google TV app doe
 - Type on the PC to write on the TV.
 - Buttons that open apps.
 - Shows the volume and the app on the screen, and follows your WinRust style.
-- With [MediaWell](https://github.com/sujirodev/mediawell) on the PC, what the TV plays shows there and in the Windows media controls, with working buttons. The media keys control the TV too.
+- Shows what the TV plays on the bar, [with MediaWell](#with-mediawell).
+
+![The remote in the 14 WinRust styles](docs/styles.png)
 
 ## Requirements
 
 - Windows 11 and WinRust with `topbar`
 - A TV or box with Google TV or Android TV, on the same network
+- 64-bit Windows (x64) for the ready-made program
 
 ## Install
 
-Build it (see Development) and open `tvwell.exe`. Right-click the button on the bar and check **Start with WinRust**: this copies the program to `%LOCALAPPDATA%\tvwell` and adds a mod to `%APPDATA%\WinRust\mods`. Uncheck it to remove the mod.
+1. Download `tvwell.exe` from the [latest release](https://github.com/sujirodev/tvwell/releases/latest).
+2. Open it. The program is not signed, so Windows may warn you the first time.
+3. Pick your TV and type the code it shows.
+4. Right-click the button on the bar and check **Start with WinRust**. This copies the program to `%LOCALAPPDATA%\tvwell` and adds a mod to `%APPDATA%\WinRust\mods`. Uncheck it to remove the mod.
+
+The mod file alone is not enough: it only runs the program, so download the program first.
+
+To update, close TVWell, open the new version, then uncheck and check the option again.
 
 ## Usage
 
@@ -34,8 +46,6 @@ On the bar:
 | Turn the mouse wheel | Change the TV's volume |
 | Drag | Move the button; each bar keeps its own position |
 | Right-click | Settings |
-
-With MediaWell open or installed, the menu has two more options: **Show what the TV plays in Windows** turns the player off and on. **Get its covers from the internet** is off until you check it; YouTube gives no cover.
 
 With the remote open:
 
@@ -49,6 +59,21 @@ With the remote open:
 | Esc | Clear the text, or close |
 
 Click the TV's name to change to another one.
+
+### With MediaWell
+
+[MediaWell](https://github.com/sujirodev/mediawell) is a now-playing widget for the WinRust taskbar. With both open, what the TV plays shows there, beside the players of the PC:
+
+![A song in Chrome, and one on the TV](docs/players.png)
+
+Its buttons, progress line and mouse wheel control the TV, and a click on the title opens the remote. The media keys of the keyboard control the TV too.
+
+With MediaWell open or installed, TVWell's menu has two more options:
+
+- **Show what the TV plays in Windows**: on from the start.
+- **Get its covers from the internet**: off until you check it. YouTube gives no cover.
+
+Each one works without the other.
 
 ### Command line
 
@@ -69,6 +94,7 @@ Click the TV's name to change to another one.
 
 ## Known limits
 
+- Tried on one TV so far, a TCL with Android 14. Voice, writing and the app buttons were only tried on a simulated TV. If you use another one, [open an issue](https://github.com/sujirodev/tvwell/issues) and tell how it went.
 - The TV must answer on ports 6466 and 6467 (the Android TV Remote Service). Some TVs leave the network when off, and then power only turns them off.
 - The player needs port 8009 (Google Cast) and shows only what the TV announces there. YouTube works; Spotify opened on the TV itself was not announced in our tests: see `adb=` above. A song that was already paused when TVWell started shows once it plays.
 - On YouTube, previous starts the video over.

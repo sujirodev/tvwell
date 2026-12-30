@@ -77,6 +77,9 @@ impl Canvas<'_> {
     }
 
     pub fn text(&mut self, text: &str, mut area: RECT, font: Font, color: u32, align: DRAW_TEXT_FORMAT) {
+        if text.is_empty() {
+            return; // Windows would read from where an empty Vec points: nowhere
+        }
         let face = HSTRING::from(font.face.unwrap_or("Segoe MDL2 Assets"));
         unsafe {
             let font = CreateFontW(
